@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — 2025–2029 Batch</title>
+<style>
+  :root{
+    --font-display:Georgia,'Iowan Old Style','Palatino Linotype','Book Antiqua',serif;
+    --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --font-mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Monaco,monospace;
+    --navy:#16233d;
+    --navy-deep:#0e1829;
+    --paper:#f4efe2;
+    --paper-dim:#ece5d2;
+    --brass:#b6913f;
+    --brass-bright:#d4ac5c;
+    --ink:#1c2b4a;
+    --muted:#63708a;
+    --line:#cdbf9c;
+    --ok:#3c6e47;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #1e3055 0%, transparent 60%),
+      radial-gradient(1000px 500px at 110% 10%, #101c33 0%, transparent 55%),
+      var(--navy-deep);
+    font-family:var(--font-body);
+    color:var(--paper);
+    padding:40px 18px 80px;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+
+  header{text-align:center;margin-bottom:34px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    letter-spacing:.28em;
+    font-size:11px;
+    color:var(--brass-bright);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(28px,5vw,40px);
+    margin:0 0 8px;
+    color:var(--paper);
+    letter-spacing:.01em;
+  }
+  .sub{color:#9fabc7;font-size:14.5px;max-width:480px;margin:0 auto;}
+
+  .search-card{
+    background:linear-gradient(180deg,#1b2a49,#141f38);
+    border:1px solid #2c3f66;
+    border-radius:14px;
+    padding:22px;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.6);
+    margin-bottom:26px;
+  }
+  .search-row{display:flex;gap:10px;}
+  input#regInput{
+    flex:1;
+    font-family:var(--font-mono);
+    font-size:16px;
+    letter-spacing:.04em;
+    background:var(--paper);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:13px 14px;
+    outline:none;
+  }
+  input#regInput::placeholder{color:#9a927a;}
+  input#regInput:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(182,145,63,.25);}
+  button#searchBtn{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14.5px;
+    background:var(--brass);
+    color:#20160a;
+    border:none;
+    border-radius:8px;
+    padding:0 22px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  button#searchBtn:hover{background:var(--brass-bright);}
+  .hint{font-size:12.5px;color:#7c88a4;margin-top:10px;}
+  .hint code{font-family:var(--font-mono);color:#c8d1e6;}
+
+  #message{
+    text-align:center;
+    color:#e0a15c;
+    font-size:14.5px;
+    padding:16px;
+    display:none;
+  }
+
+  /* --- The ID card / register entry --- */
+  #card{display:none;}
+  .card-inner{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 30px 70px -25px rgba(0,0,0,.65);
+    position:relative;
+    border:1px solid #d9cca4;
+  }
+  .card-head{
+    background:var(--navy);
+    color:var(--paper);
+    padding:20px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    position:relative;
+  }
+  .card-head::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:-1px;
+    height:10px;
+    background:
+      radial-gradient(circle at 8px 0, transparent 8px, var(--paper) 8.5px) repeat-x;
+    background-size:20px 10px;
+  }
+  .head-name{font-family:var(--font-display);font-weight:600;font-size:24px;line-height:1.2;}
+  .head-reg{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--brass-bright);
+    letter-spacing:.06em;
+    margin-top:6px;
+  }
+  .seal{
+    font-family:var(--font-mono);
+    font-size:10px;
+    letter-spacing:.16em;
+    border:1px solid var(--brass);
+    color:var(--brass-bright);
+    border-radius:999px;
+    padding:6px 12px;
+    white-space:nowrap;
+    text-transform:uppercase;
+  }
+
+  .card-body{padding:26px 24px 8px;}
+  .section{margin-bottom:22px;}
+  .section-title{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--brass);
+    border-bottom:1px solid var(--line);
+    padding-bottom:6px;
+    margin-bottom:12px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 20px;
+  }
+  .grid.single{grid-template-columns:1fr;}
+  .field label{
+    display:block;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--muted);
+    margin-bottom:3px;
+  }
+  .field .val{
+    font-size:14.5px;
+    line-height:1.4;
+    word-break:break-word;
+  }
+  .field .val.empty{color:#a79f8a;font-style:italic;}
+  .field .val.mono{font-family:var(--font-mono);font-size:13.5px;}
+
+  .card-foot{
+    padding:16px 24px 22px;
+    font-size:11px;
+    color:var(--muted);
+    text-align:center;
+    border-top:1px dashed var(--line);
+    margin-top:6px;
+  }
+
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    .search-row{flex-direction:column;}
+    button#searchBtn{padding:13px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Batch 2025 – 2029 · Register</div>
+    <h1>Find a Student Record</h1>
+    <p class="sub">Enter a register number to pull up the full admission entry.</p>
+  </header>
+
+  <div class="search-card">
+    <div class="search-row">
+      <input id="regInput" type="text" inputmode="numeric" placeholder="e.g. 712925225019" autocomplete="off">
+      <button id="searchBtn">Search</button>
+    </div>
+    <div class="hint">24 records loaded. Names also work — try <code>Pranesh</code> or a register number like <code>712925225019</code>.</div>
+  </div>
+
+  <div id="message"></div>
+
+  <div id="card">
+    <div class="card-inner">
+      <div class="card-head">
+        <div>
+          <div class="head-name" id="hName">—</div>
+          <div class="head-reg" id="hReg">—</div>
+        </div>
+        <div class="seal" id="hAdmission">—</div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="section">
+          <div class="section-title">Personal</div>
+          <div class="grid">
+            <div class="field"><label>Gender</label><div class="val" data-f="Gender"></div></div>
+            <div class="field"><label>Date of Birth</label><div class="val" data-f="DOB"></div></div>
+            <div class="field"><label>Blood Group</label><div class="val" data-f="Blood Group"></div></div>
+            <div class="field"><label>Religion</label><div class="val" data-f="Religion"></div></div>
+            <div class="field"><label>Community</label><div class="val" data-f="Community"></div></div>
+            <div class="field"><label>Caste</label><div class="val" data-f="Caste"></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Contact</div>
+          <div class="grid">
+            <div class="field"><label>Mobile</label><div class="val mono" data-f="Mobile Number"></div></div>
+            <div class="field"><label>Alternative Number</label><div class="val mono" data-f="Alternative Number"></div></div>
+            <div class="field" style="grid-column:1/-1"><label>Email</label><div class="val" data-f="E-Mail ID"></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Address</div>
+          <div class="grid single">
+            <div class="field"><label>Permanent Address</label><div class="val" data-f="Permanent Address"></div></div>
+            <div class="field"><label>Current Address</label><div class="val" data-f="Current Address"></div></div>
+            <div class="field"><label>Residence Type</label><div class="val" data-f="Hostel/Dayscholar"></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Admission</div>
+          <div class="grid">
+            <div class="field"><label>Type of Admission</label><div class="val" data-f="Type of Admission"></div></div>
+            <div class="field"><label>Admitted Date</label><div class="val" data-f="Admitted Date"></div></div>
+            <div class="field"><label>Quota</label><div class="val" data-f="Quota (MQ/GQ)"></div></div>
+            <div class="field"><label>Scholarship</label><div class="val" data-f="Scholarship"></div></div>
+            <div class="field"><label>Tuition Fee / Year</label><div class="val" data-f="Tuition Fees/Year"></div></div>
+            <div class="field"><label>Hostel Fee / Year</label><div class="val" data-f="Hostel Fees/Year"></div></div>
+            <div class="field"><label>First Generation Learner</label><div class="val" data-f="FG (Yes/No)"></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Family</div>
+          <div class="grid">
+            <div class="field"><label>Father / Guardian</label><div class="val" data-f="Father/Guardian Name"></div></div>
+            <div class="field"><label>Mother</label><div class="val" data-f="Mother's Name"></div></div>
+            <div class="field"><label>Father's Number</label><div class="val mono" data-f="Father's Number"></div></div>
+            <div class="field"><label>Mother's Number</label><div class="val mono" data-f="Mother's Number"></div></div>
+            <div class="field"><label>Father's Occupation</label><div class="val" data-f="Father's Occupation"></div></div>
+            <div class="field"><label>Mother's Occupation</label><div class="val" data-f="Mother's Occupation"></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Identification</div>
+          <div class="grid">
+            <div class="field"><label>Aadhar Number</label><div class="val mono" data-f="Aadhar Number"></div></div>
+            <div class="field"><label>Admission No</label><div class="val mono" data-f="Admission No"></div></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="card-foot">RVS Institute of Technology · Batch 2025–2029 register entry</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STUDENTS = [{"S.No": "1", "Register Number": "712925225001", "First Name": "ABINAYA", "Last Name": "M", "Gender": "Female", "Mobile Number": "7397457322", "Alternative Number": "8682091984", "Community": "BC", "Caste": "kallar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85000", "Hostel Fees/Year": "76500", "Religion": "Hindu", "FG (Yes/No)": "No", "Scholarship": "7.5", "Blood Group": "B+ve", "DOB": "05/04/2008", "E-Mail ID": "abinayamurugan653@gmail.com", "Aadhar Number": "688765659365", "Permanent Address": "Dr no 3/62A North Street ,kathakkurichi . vallathirakottai (po), Pudukkottai (DT),622303", "Hostel/Dayscholar": "Hosteller", "Current Address": "3/62A North Street ,kathakkurichi . vallathirakottai (po), Pudukkottai (DT),622303", "Type of Admission": "Regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Murugan S", "Mother's Name": "Santhalakshmi M", "Father's Number": "8940798464", "Mother's Number": "8682091984", "Father's Occupation": "farmer", "Mother's Occupation": "House wife"}, {"S.No": "2", "Register Number": "712925225003", "First Name": "ANUPRIYA", "Last Name": "M", "Gender": "Female", "Mobile Number": "9342417627", "Alternative Number": "9363533014", "Community": "SC", "Caste": "Aadhi thravidar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85,000", "Hostel Fees/Year": "76,500", "Religion": "Hindu", "FG (Yes/No)": "No", "Scholarship": "7.5", "Blood Group": "B+ve", "DOB": "07/05/2007", "E-Mail ID": "anuvasam07@gmail.com", "Aadhar Number": "895911341042", "Permanent Address": "No.3/404 , South Street, Karadichittur(PO), chinna Salem (TK), Kallakurichi (DT), Tamil Nadu - 606207", "Hostel/Dayscholar": "Hosteller", "Current Address": "No.3/404 , South Street, Karadichittur(PO), chinna Salem (TK), Kallakurichi (DT), Tamil Nadu - 606207", "Type of Admission": "Regular", "Admission No": "2025/2776/AG/SPL-GOVT-10004", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Murugan . P", "Mother's Name": "Vellaiyammal . T", "Father's Number": "6382319241", "Mother's Number": "9363533014", "Father's Occupation": "Electrical Engineer", "Mother's Occupation": "Housewife"}, {"S.No": "3", "Register Number": "712925225006", "First Name": "DHAMODHARAN", "Last Name": "R", "Gender": "Male", "Mobile Number": "8220073240", "Alternative Number": "9940787872", "Community": "BC", "Caste": "yadhava-idaiyar (BC)", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85,000", "Hostel Fees/Year": "76,500", "Religion": "Hindu", "FG (Yes/No)": "yes", "Scholarship": "Bc", "Blood Group": "o+", "DOB": "02/01/2008", "E-Mail ID": "rdhamodharan38@gmail.com", "Aadhar Number": "342093596626", "Permanent Address": "1/24,thedavur (po ),gangavalli (TK ),Salem (dt ),thrichy main road ,TN-636116", "Hostel/Dayscholar": "hosteller", "Current Address": "1/24,thedavur (po ),gangavalli (TK ),Salem (dt ),TN-636116", "Type of Admission": "regular", "Admission No": "406224", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Ramachandran. p", "Mother's Name": "Arul. R", "Father's Number": "9940787872", "Mother's Number": "6382764629", "Father's Occupation": "farmer", "Mother's Occupation": "Housewife"}, {"S.No": "4", "Register Number": "712925225008", "First Name": "GOKUL", "Last Name": "M", "Gender": "Male", "Mobile Number": "9944761306", "Alternative Number": "9500548603", "Community": "MBC", "Caste": "Boyar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85,000", "Hostel Fees/Year": "No", "Religion": "Hindu", "FG (Yes/No)": "Yes", "Scholarship": "No", "Blood Group": "A+", "DOB": "22/06/2008", "E-Mail ID": "gokulmaniraj2008@gmail.com", "Aadhar Number": "276861407281", "Permanent Address": "7/212A Bannari Amman Nagar,Kadaikadai,Saravanampatti,Coimbatore", "Hostel/Dayscholar": "Dayscholar", "Current Address": "7/212A Bannari Amman Nagar,Kadaikadai,Saravanampatti,Coimbatore", "Type of Admission": "Regular", "Admission No": "345244", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Maniraj P", "Mother's Name": "Mohanarani M", "Father's Number": "9790163104", "Mother's Number": "9500548603", "Father's Occupation": "Labour", "Mother's Occupation": "House Wife"}, {"S.No": "5", "Register Number": "712925225010", "First Name": "HASANMUKI", "Last Name": "U", "Gender": "Male", "Mobile Number": "9344788272", "Alternative Number": "9682582465", "Community": "BC", "Caste": "Sozhiavellalar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "50,000", "Hostel Fees/Year": "75,000", "Religion": "Hindu", "FG (Yes/No)": "NO", "Scholarship": "no", "Blood Group": "B+", "DOB": "16/03/2008", "E-Mail ID": "mukihasan163@gmail.com", "Aadhar Number": "586300705976", "Permanent Address": "529 C2, Pandiyan Nagar, Thattankulam, Palani, PO: Palani, DIST: Dindigul, Tamil Nadu - 624601", "Hostel/Dayscholar": "Hosteller", "Current Address": "529 C2, Pandiyan Nagar, Thattankulam, Palani, PO: Palani, DIST: Dindigul, Tamil Nadu - 624601", "Type of Admission": "Regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Uthaya Kumar", "Mother's Name": "u.indira", "Father's Number": "9682582495", "Mother's Number": "9047021632", "Father's Occupation": "ex army", "Mother's Occupation": "house wife"}, {"S.No": "6", "Register Number": "712925225011", "First Name": "JANANI", "Last Name": "K", "Gender": "Female", "Mobile Number": "8248761681", "Alternative Number": "6369336941", "Community": "SC", "Caste": "Aadhi thravidar", "Quota (MQ/GQ)": "MQ", "Tuition Fees/Year": "75000", "Hostel Fees/Year": "No", "Religion": "hindu", "FG (Yes/No)": "yes", "Scholarship": "sc", "Blood Group": "B+", "DOB": "13/12/2007", "E-Mail ID": "jananikarthik196@gmail.com", "Aadhar Number": "222304309704", "Permanent Address": "2/69, Ambethkar street,A.pallipatti(po), pappireddipatti (tk), Dharmapuri (Dt),636905", "Hostel/Dayscholar": "Dayscholar", "Current Address": "6/54, maheswari nagar,thannerpanthal road,hopes college, coimbatore", "Type of Admission": "regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Karthik .B", "Mother's Name": "k. sathya", "Father's Number": "6369336941", "Mother's Number": "8220293260", "Father's Occupation": "farmer", "Mother's Occupation": "Tailer"}, {"S.No": "7", "Register Number": "712925225012", "First Name": "JEEVA", "Last Name": "A", "Gender": "Male", "Mobile Number": "6381788665", "Alternative Number": "9600271171", "Community": "BC", "Caste": "kanjam reddy", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85,000", "Hostel Fees/Year": "76,500", "Religion": "HINDU", "FG (Yes/No)": "yes", "Scholarship": "BC", "Blood Group": "B+", "DOB": "25/05/2008", "E-Mail ID": "anbujeeva409@gmail.com", "Aadhar Number": "570560370045", "Permanent Address": "5/93 south Street k.velayuthapuram kalugumalai (po) thoothukudi (dt)", "Hostel/Dayscholar": "HOSTELLER", "Current Address": "5/93 south Street k.velayuthapuram kalugumalai (po) thoothukudi (dt)", "Type of Admission": "Regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "ANBURASU", "Mother's Name": "MURUGESWARI", "Father's Number": "9600271171", "Mother's Number": "9994501927", "Father's Occupation": "farmer", "Mother's Occupation": "House wife"}, {"S.No": "8", "Register Number": "712925225013", "First Name": "JEGAN", "Last Name": "S", "Gender": "Male", "Mobile Number": "6374092595", "Alternative Number": "9363159822", "Community": "BC", "Caste": "viswakarma", "Quota (MQ/GQ)": "MQ", "Tuition Fees/Year": "50000", "Hostel Fees/Year": "No", "Religion": "Hindu", "FG (Yes/No)": "No", "Scholarship": "No", "Blood Group": "O+", "DOB": "19/11/2004", "E-Mail ID": "bhuvanagj@gmail.com", "Aadhar Number": "635518912204", "Permanent Address": "28/1 chinnaswamy layout sivalingapuram ondipudur coimbatore 641016", "Hostel/Dayscholar": "", "Current Address": "28/1 chinnaswamy layout sivalingapuram ondipudur coimbatore 641016", "Type of Admission": "IR", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "sivaji", "Mother's Name": "Bhuvaneswari", "Father's Number": "9363159822", "Mother's Number": "9362904905", "Father's Occupation": "business", "Mother's Occupation": "staff nurse"}, {"S.No": "9", "Register Number": "712925225014", "First Name": "KHIRISHA", "Last Name": "P", "Gender": "Female", "Mobile Number": "8072759535", "Alternative Number": "9865966155", "Community": "SC", "Caste": "paraiyan", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85000", "Hostel Fees/Year": "110000", "Religion": "Hindu", "FG (Yes/No)": "NO", "Scholarship": "", "Blood Group": "SC B+ve", "DOB": "28/04/2008", "E-Mail ID": "khirishapanneer@gmail.com", "Aadhar Number": "876252925860", "Permanent Address": "2/149-A Nadu Street,kalichettipatty,ponneri(po),sendhamangalam TK, Namakkal - 637013", "Hostel/Dayscholar": "Hosteller", "Current Address": "2/149-A Nadu Street,kalichettipatty,ponneri(po),sendhamangalam TK, Namakkal - 637013", "Type of Admission": "Regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Panneer Selvam.P", "Mother's Name": "Sasikala.A", "Father's Number": "9865966155", "Mother's Number": "9047566286", "Father's Occupation": "Private", "Mother's Occupation": "House wife"}, {"S.No": "10", "Register Number": "712925225015", "First Name": "NILA", "Last Name": "S", "Gender": "Female", "Mobile Number": "8015699718", "Alternative Number": "8015499736", "Community": "BC", "Caste": "kallar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85000", "Hostel Fees/Year": "76500", "Religion": "HINDU", "FG (Yes/No)": "No", "Scholarship": "7.5", "Blood Group": "AB+ve", "DOB": "05/06/2008", "E-Mail ID": "nilasivanandam@gmail.com", "Aadhar Number": "856028994253", "Permanent Address": "3/5, kallarathinipatti,thirumalaikoneripatti(po), Sivaganga, Sivaganga, pincode 630552", "Hostel/Dayscholar": "Hosteller", "Current Address": "3/5 kallarathinipatti, thirumalaikoneripatti (po), Sivaganga, Sivaganga pincode 630552", "Type of Admission": "Regular", "Admission No": "2025/2776/AG/SPL-GOVT-10002", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Sivanandham.A", "Mother's Name": "Devaki.S", "Father's Number": "8015499736", "Mother's Number": "8754099736", "Father's Occupation": "Farmer", "Mother's Occupation": "House wife"}, {"S.No": "11", "Register Number": "712925225016", "First Name": "NISHANTH", "Last Name": "A", "Gender": "Male", "Mobile Number": "9344737966", "Alternative Number": "8072944778", "Community": "SCA", "Caste": "Arunthathiyar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85,000", "Hostel Fees/Year": "null", "Religion": "Hindu", "FG (Yes/No)": "No", "Scholarship": "Sc", "Blood Group": "A+", "DOB": "28/03/2008", "E-Mail ID": "nishanthnisha2838@gmail.com", "Aadhar Number": "234172259265", "Permanent Address": "15/16 Gandhinagar street,Uppilipalayam, coimbatore", "Hostel/Dayscholar": "Dayscholar", "Current Address": "15/16 Gandhinagar street, Uppilipalayam, coimbatore", "Type of Admission": "Regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "M.Anandhan", "Mother's Name": "A.Meena", "Father's Number": "8072944778", "Mother's Number": "9047281169", "Father's Occupation": "Farmer", "Mother's Occupation": "House wife"}, {"S.No": "12", "Register Number": "712925225017", "First Name": "OM PRAKASH", "Last Name": "E", "Gender": "Male", "Mobile Number": "9345406501", "Alternative Number": "9994681716", "Community": "sc", "Caste": "Aadhi thravidar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85,000", "Hostel Fees/Year": "", "Religion": "Hindu", "FG (Yes/No)": "No", "Scholarship": "Sc", "Blood Group": "B+", "DOB": "17/05/2007", "E-Mail ID": "deepakdeepak98026@gmail.com", "Aadhar Number": "714880625980", "Permanent Address": "30 Krishna swami naidu thottam kallimadai singanallure South Coimbatore 641005", "Hostel/Dayscholar": "Dayscholar", "Current Address": "30 Krishna swami naidu thottam kallimadai singanallure South Coimbatore 641005", "Type of Admission": "regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Ealumalai. M", "Mother's Name": "chitra. E", "Father's Number": "9042624450", "Mother's Number": "9994681716", "Father's Occupation": "farmer", "Mother's Occupation": "House wife"}, {"S.No": "13", "Register Number": "712925225019", "First Name": "PRANESH", "Last Name": "S", "Gender": "Male", "Mobile Number": "9342750686", "Alternative Number": "8610732094", "Community": "MBC", "Caste": "Vettuva Gounder", "Quota (MQ/GQ)": "MQ", "Tuition Fees/Year": "60000", "Hostel Fees/Year": "Null", "Religion": "Hindu", "FG (Yes/No)": "No", "Scholarship": "No", "Blood Group": "O+", "DOB": "15/08/2007", "E-Mail ID": "praneshsrinivasan2007@gmail.com", "Aadhar Number": "363998843394", "Permanent Address": "4/389-1,V.mettur,Po:kallankattuvalasu, Namakkal", "Hostel/Dayscholar": "Day scholar", "Current Address": "", "Type of Admission": "Regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "P.Srinivasan", "Mother's Name": "R.Gunavathi Devi", "Father's Number": "8610732094", "Mother's Number": "9787247055", "Father's Occupation": "Business", "Mother's Occupation": "House wife"}, {"S.No": "14", "Register Number": "712925225020", "First Name": "SADHANA", "Last Name": "A", "Gender": "Female", "Mobile Number": "8825547811", "Alternative Number": "9360635149", "Community": "SC", "Caste": "Arunthathiyar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85000", "Hostel Fees/Year": "No", "Religion": "Hindu", "FG (Yes/No)": "No", "Scholarship": "No", "Blood Group": "O+", "DOB": "27/12/2007", "E-Mail ID": "sadhanaarusamy2007@gmail.com", "Aadhar Number": "308237095668", "Permanent Address": "27 / Annamar kalani perichipalayam Tiruppur", "Hostel/Dayscholar": "Day scholar", "Current Address": "27 / Annamar kalani perichipalayam Tiruppur", "Type of Admission": "regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Arusamy", "Mother's Name": "Kalamani", "Father's Number": "9360635149", "Mother's Number": "9360635149", "Father's Occupation": "Farmer", "Mother's Occupation": "House wife"}, {"S.No": "15", "Register Number": "712925225021", "First Name": "SANTHOSH 2007", "Last Name": "R", "Gender": "Male", "Mobile Number": "7539993810", "Alternative Number": "9363859758", "Community": "SCA", "Caste": "", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "", "Hostel Fees/Year": "", "Religion": "", "FG (Yes/No)": "", "Scholarship": "No", "Blood Group": "O+", "DOB": "04/07/2007", "E-Mail ID": "santhoshramadass0407@gmail.com", "Aadhar Number": "", "Permanent Address": "", "Hostel/Dayscholar": "Dayscholar", "Current Address": "", "Type of Admission": "Regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Ramadoss", "Mother's Name": "", "Father's Number": "9363859758", "Mother's Number": "", "Father's Occupation": "", "Mother's Occupation": ""}, {"S.No": "16", "Register Number": "712925225022", "First Name": "SANTHOSH 2008", "Last Name": "R", "Gender": "Male", "Mobile Number": "6380989462", "Alternative Number": "9677478869", "Community": "MBC", "Caste": "thottia naicker", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85,000", "Hostel Fees/Year": "76,500", "Religion": "Hindu", "FG (Yes/No)": "yes", "Scholarship": "No", "Blood Group": "O+", "DOB": "09/05/2008", "E-Mail ID": "ramarajk55054@gmail.com", "Aadhar Number": "401968678961", "Permanent Address": "1/22-3 east Street rrnagar vatchakkarapatti virudhunagar", "Hostel/Dayscholar": "Hosteller", "Current Address": "1/22-3 east Street rrnagar vatchakkarapatti virudhunagar", "Type of Admission": "Regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "Ramaraj k", "Mother's Name": "Kaleeswari M", "Father's Number": "9677478869", "Mother's Number": "9943411669", "Father's Occupation": "clerk", "Mother's Occupation": "House wife"}, {"S.No": "17", "Register Number": "712925225023", "First Name": "THIRUMOORTHI", "Last Name": "S", "Gender": "Male", "Mobile Number": "7639121235", "Alternative Number": "9361230430", "Community": "MBC", "Caste": "Boyar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "70000", "Hostel Fees/Year": "No", "Religion": "Hindu", "FG (Yes/No)": "yes", "Scholarship": "No", "Blood Group": "B+", "DOB": "07/07/2008", "E-Mail ID": "thirumoorthistm57@gmail.com", "Aadhar Number": "219178084841", "Permanent Address": "360,EARIVATTAM BALAPPANATHM, POONGULAM (PO) , VANIYAMBADI (TK) , TIRUPATTUR (DT) PINCODE 635710", "Hostel/Dayscholar": "Dayscholar", "Current Address": "6 surya nagar Ondipudur coimbatore", "Type of Admission": "regular", "Admission No": "334949", "Admitted Date": "31.08.2025", "Father/Guardian Name": "C.Sekar", "Mother's Name": "S.Sujatha", "Father's Number": "9361230430", "Mother's Number": "7825964368", "Father's Occupation": "labour", "Mother's Occupation": "house wife"}, {"S.No": "18", "Register Number": "712925225024", "First Name": "THIRUKUMARAN", "Last Name": "G", "Gender": "Male", "Mobile Number": "9952617105", "Alternative Number": "8248889755", "Community": "SC", "Caste": "Arunthathiyar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85000", "Hostel Fees/Year": "NO", "Religion": "Hindu", "FG (Yes/No)": "no", "Scholarship": "SC", "Blood Group": "B+", "DOB": "13/01/2008", "E-Mail ID": "ganesanalagiri44@gmail.com", "Aadhar Number": "236765733869", "Permanent Address": "1/1507/1 selvakaliamman, 30 Krishna swami naidu thottam kallimadai singanallure South Coimbatore 641005", "Hostel/Dayscholar": "Dayscholar", "Current Address": "30 Krishna swami naidu thottam kallimadai singanallure South Coimbatore 641005", "Type of Admission": "regular", "Admission No": "", "Admitted Date": "31.08.2025", "Father/Guardian Name": "ganesan. G", "Mother's Name": "kaleeswari.G", "Father's Number": "8248889755", "Mother's Number": "9025134583", "Father's Occupation": "Farmer", "Mother's Occupation": "House wife"}, {"S.No": "19", "Register Number": "", "First Name": "ARULAKASH", "Last Name": "A", "Gender": "Male", "Mobile Number": "8610441708", "Alternative Number": "9489942933", "Community": "BC", "Caste": "Nadar", "Quota (MQ/GQ)": "", "Tuition Fees/Year": "", "Hostel Fees/Year": "", "Religion": "Hindu", "FG (Yes/No)": "No", "Scholarship": "", "Blood Group": "O+", "DOB": "27/03/2006", "E-Mail ID": "arulakash06@gmail.com", "Aadhar Number": "877184869894", "Permanent Address": "152/1 kamarajnagar medu uppilipalayam road chennimalai", "Hostel/Dayscholar": "Day scholar", "Current Address": "152/1 kamarajnagar medu uppilipalayam road chennimalai", "Type of Admission": "Lateral", "Admission No": "", "Admitted Date": "02.07.2026", "Father/Guardian Name": "S.Arjunan", "Mother's Name": "M.Sampoornam", "Father's Number": "9489942933", "Mother's Number": "9486904522", "Father's Occupation": "BSNL retirement", "Mother's Occupation": "Teacher"}, {"S.No": "20", "Register Number": "", "First Name": "BABU VINOTH J", "Last Name": "J", "Gender": "Male", "Mobile Number": "8190824294", "Alternative Number": "9385520040", "Community": "SCA", "Caste": "Arunthathiyar", "Quota (MQ/GQ)": "", "Tuition Fees/Year": "85000", "Hostel Fees/Year": "No", "Religion": "Hindu", "FG (Yes/No)": "", "Scholarship": "SC", "Blood Group": "B+", "DOB": "09/10/2005", "E-Mail ID": "V22507064@gmail.com", "Aadhar Number": "309858764320", "Permanent Address": "3/97 ,East Street,Athimarapatti Tuticorin-628005", "Hostel/Dayscholar": "Dayscholar", "Current Address": "", "Type of Admission": "Lateral", "Admission No": "", "Admitted Date": "02/07/2026", "Father/Guardian Name": "M.Jaya krishnan", "Mother's Name": "J.Valli ammal", "Father's Number": "8144558040", "Mother's Number": "6383741297", "Father's Occupation": "driver", "Mother's Occupation": "House wife"}, {"S.No": "21", "Register Number": "", "First Name": "HARISHKUMAR S", "Last Name": "S", "Gender": "Male", "Mobile Number": "8939048912", "Alternative Number": "6374247671", "Community": "SC", "Caste": "deventhirakulla vellalar", "Quota (MQ/GQ)": "", "Tuition Fees/Year": "85000", "Hostel Fees/Year": "No", "Religion": "Hindu", "FG (Yes/No)": "", "Scholarship": "SC", "Blood Group": "B+", "DOB": "01/03/2007", "E-Mail ID": "harishk10307@gmail.com", "Aadhar Number": "849089217876", "Permanent Address": "3/41 Nochivayal Ramanathapuram", "Hostel/Dayscholar": "Dayscholar", "Current Address": "3/41 Nochivayal Ramanathapuram", "Type of Admission": "Lateral", "Admission No": "", "Admitted Date": "02/07/2026", "Father/Guardian Name": "R.Sethupathy", "Mother's Name": "S Rethinavalli", "Father's Number": "8015618304", "Mother's Number": "9585177576", "Father's Occupation": "driver", "Mother's Occupation": "housewife"}, {"S.No": "22", "Register Number": "", "First Name": "MUGILAN", "Last Name": "S", "Gender": "Male", "Mobile Number": "8190067394", "Alternative Number": "9361971912", "Community": "SC", "Caste": "Arunthathiyar", "Quota (MQ/GQ)": "", "Tuition Fees/Year": "85000", "Hostel Fees/Year": "No", "Religion": "Hindu", "FG (Yes/No)": "", "Scholarship": "SC", "Blood Group": "B+", "DOB": "19/04/2007", "E-Mail ID": "mugilanmugilan333777@gmail.com", "Aadhar Number": "993434932031", "Permanent Address": "307,PUTHIYA KALANI Arunagirimangalam,DT Tiruvannamalai -6069085", "Hostel/Dayscholar": "Dayscholar", "Current Address": "", "Type of Admission": "Lateral", "Admission No": "", "Admitted Date": "02/07/2026", "Father/Guardian Name": "K.Subiramani", "Mother's Name": "S.Kavitha", "Father's Number": "9047543173", "Mother's Number": "9361971912", "Father's Occupation": "Clerk", "Mother's Occupation": "housewife"}, {"S.No": "23", "Register Number": "", "First Name": "POOVARASAN", "Last Name": "M", "Gender": "Male", "Mobile Number": "9543555277", "Alternative Number": "9994855108", "Community": "MBC", "Caste": "vanniyar", "Quota (MQ/GQ)": "GQ", "Tuition Fees/Year": "85000", "Hostel Fees/Year": "No", "Religion": "Hindu", "FG (Yes/No)": "yes", "Scholarship": "No", "Blood Group": "A+", "DOB": "14/03/2007", "E-Mail ID": "mpoovarasan495@gmail.com", "Aadhar Number": "470086609413", "Permanent Address": "1/355 a. kolla street, Nadupatti,PO, DT: Salem, Tamil Nadu - 636351", "Hostel/Dayscholar": "Dayscholar", "Current Address": "1/355 a. kolla street, Nadupatti,PO, DT: Salem, Tamil Nadu - 636351", "Type of Admission": "Lateral", "Admission No": "", "Admitted Date": "", "Father/Guardian Name": "Munusamy.A", "Mother's Name": "Rajeswari.M", "Father's Number": "9994855108", "Mother's Number": "9543555277", "Father's Occupation": "Driver", "Mother's Occupation": "house wife"}, {"S.No": "25", "Register Number": "", "First Name": "RAMKUMAR A", "Last Name": "A", "Gender": "Male", "Mobile Number": "9360220536", "Alternative Number": "9688838736", "Community": "SC", "Caste": "Arunthathiyar", "Quota (MQ/GQ)": "", "Tuition Fees/Year": "85,000", "Hostel Fees/Year": "NO", "Religion": "Hindu", "FG (Yes/No)": "", "Scholarship": "", "Blood Group": "O+", "DOB": "01/01/2005", "E-Mail ID": "aramkumarramkumar467@gmail.com", "Aadhar Number": "666176495671", "Permanent Address": "12/38, Nadu street, mill medu, ukkram, erodu, tamilnadu,638 402", "Hostel/Dayscholar": "Dayscholar", "Current Address": "12/38 , Nadu street , mill medu , ukkram , erodu ,tamilnadu ,638 402", "Type of Admission": "Lateral", "Admission No": "", "Admitted Date": "02/07/2026", "Father/Guardian Name": "R. Arumugam", "Mother's Name": "R.Chitra", "Father's Number": "9688838736", "Mother's Number": "8148226723", "Father's Occupation": "labour", "Mother's Occupation": "house wife"}];
+
+function norm(s){ return (s||"").toString().trim().toLowerCase(); }
+
+function findStudent(query){
+  const q = norm(query);
+  if(!q) return null;
+  return STUDENTS.find(s => norm(s["Register Number"]) === q)
+      || STUDENTS.find(s => norm(s["Register Number"]).includes(q))
+      || STUDENTS.find(s => norm(s["First Name"] + " " + s["Last Name"]).includes(q))
+      || STUDENTS.find(s => norm(s["First Name"]).includes(q));
+}
+
+function fillField(el, value){
+  const v = (value === undefined || value === null || value.toString().trim() === "") ? null : value;
+  if(v === null){
+    el.textContent = "—";
+    el.classList.add("empty");
+  } else {
+    el.textContent = v;
+    el.classList.remove("empty");
+  }
+}
+
+function render(student){
+  const msg = document.getElementById("message");
+  const card = document.getElementById("card");
+  if(!student){
+    card.style.display = "none";
+    msg.style.display = "block";
+    msg.textContent = "No matching record found. Check the register number and try again.";
+    return;
+  }
+  msg.style.display = "none";
+  card.style.display = "block";
+
+  document.getElementById("hName").textContent =
+    [student["First Name"], student["Last Name"]].filter(Boolean).join(" ") || "—";
+  document.getElementById("hReg").textContent =
+    student["Register Number"] ? "Reg. No. " + student["Register Number"] : "Register number not on file";
+  document.getElementById("hAdmission").textContent = student["Type of Admission"] || "—";
+
+  document.querySelectorAll("[data-f]").forEach(el=>{
+    const key = el.getAttribute("data-f");
+    fillField(el, student[key]);
+  });
+}
+
+document.getElementById("searchBtn").addEventListener("click", ()=>{
+  render(findStudent(document.getElementById("regInput").value));
+});
+document.getElementById("regInput").addEventListener("keydown", (e)=>{
+  if(e.key === "Enter"){
+    render(findStudent(document.getElementById("regInput").value));
+  }
+});
+</script>
+</body>
+</html>
